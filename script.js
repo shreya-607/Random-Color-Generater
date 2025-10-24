@@ -1,8 +1,20 @@
-let h1 = document.createElement("h1");
-h1.innerText = "DOM Practice";
-h1.classList.add("h1style");
-document.body.append(h1);
+let btn = document.querySelector("button");
 
-let p = document.createElement("p");
-p.innerHTML = "Apna College <b>Delta</b> Practice";
-document.body.append(p);
+btn.addEventListener("click", function(){
+    let h3 = document.querySelector("h3");
+    let randomColor = getRandomColor();
+    h3.innerText= randomColor;
+
+    let div = document.querySelector("div");
+    div.style.backgroundColor = randomColor;
+    console.log("Color Updated.");
+});
+
+function getRandomColor(){
+    let red = Math.floor(Math.random()*255);
+    let green = Math.floor(Math.random()*255);
+    let blue = Math.floor(Math.random()*255);
+
+    let color = `rgb(${red}, ${green}, ${blue})`;
+    return color;
+}
